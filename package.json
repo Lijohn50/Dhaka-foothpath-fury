@@ -1,0 +1,11 @@
+{
+  "name": "dhaka-footpath-fury",
+  "version": "1.0.0",
+  "description": "Dhaka Footpath Fury - A satirical retro arcade web game",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": ["game", "arcade", "canvas", "dhaka", "bangladesh"],
+  "author": "Antigravity & Codex",
+  "license": "MIT"
+}

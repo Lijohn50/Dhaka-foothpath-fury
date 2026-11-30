@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dhaka Footpath Fury | ফুটপাত সাফাই অভিযান</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hud-overlay hidden">
+      <div class="hud-top">
+        <div class="hud-box score-box">
+          <span class="hud-label">SCORE</span>
+          <span id="scoreVal" class="hud-value">0</span>
+        </div>
+        <div class="hud-box combo-box">
+          <span class="hud-label">STREAK</span>
+          <span id="comboVal" class="hud-value">x1</span>
+        </div>
+        <div class="hud-box clearance-box">
+          <span class="hud-label">ROAD CLEARED</span>
+          <div class="bar-container">
+            <div id="clearanceBar" class="bar-fill"></div>
+          </div>
+          <span id="clearancePercent" class="bar-text">0%</span>
+        </div>
+        <div class="hud-box durability-box">
+          <span class="hud-label">BIKE HEALTH</span>
+          <div class="bar-container">
+            <div id="healthBar" class="bar-fill health-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="hud-box speed-box">
+          <span id="speedVal" class="hud-value">0</span>
+          <span class="hud-unit">KM/H</span>
+        </div>
+        <div id="comboBanner" class="combo-banner hidden">DHAKA RUSH!</div>
+      </div>
+    </div>
+
+    <!-- Start / Title Screen -->
+    <div id="startScreen" class="overlay-screen active">
+      <div class="modal-card">
+        <h1 class="game-title">DHAKA FOOTPATH FURY</h1>
+        <h2 class="game-subtitle">ফুটপাত সাফাই অভিযান</h2>
+        <p class="tagline">The footpaths are choked. The roads are blocked. No one's enforcing the law. Time to take your bike and clear the street!</p>
+
+        <div class="instructions-box">
+          <h3>HOW TO PLAY:</h3>
+          <ul>
+            <li><span class="key">W</span> / <span class="key">▲</span> : Accelerate / Gas</li>
+            <li><span class="key">S</span> / <span class="key">▼</span> : Brake / Reverse</li>
+            <li><span class="key">A</span> / <span class="key">D</span> or <span class="key">◀</span> / <span class="key">▶</span> : Steer onto footpaths & road</li>
+            <li><span class="key">SPACE</span> : Nitro Boost & Dhaka Horn</li>
+          </ul>
+          <p class="target-desc">💥 <strong>TARGETS:</strong> Crash through encroaching Cha er Tong, Fuchka carts, vegetable tarps & roadside fruit baskets!</p>
+          <p class="hazard-desc">⚠️ <strong>AVOID:</strong> Crashing head-on into moving Buses, Green CNGs, and Concrete Dividers!</p>
+        </div>
+
+        <button id="startBtn" class="arcade-btn">START CLEARING!</button>
+        <div class="sound-toggle">
+          <label>
+            <input type="checkbox" id="soundToggle" checked> Enable Dhaka Street Audio (WebAudio 8-Bit)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="overlay-screen hidden">
+      <div class="modal-card">
+        <h2 class="game-over-title">GRIDLOCK COLLAPSE!</h2>
+        <p id="gameOverReason" class="game-over-desc">Your bike was wrecked in Dhaka traffic!</p>
+
+        <div class="stats-summary">
+          <div class="stat-row">
+            <span>Stalls Cleared:</span>
+            <span id="finalStallsCount">0</span>
+          </div>
+          <div class="stat-row">
+            <span>Footpath Space Reclaimed:</span>
+            <span id="finalClearance">0%</span>
+          </div>
+          <div class="stat-row highlight">
+            <span>Total Clearance Score:</span>
+            <span id="finalScore">0</span>
+          </div>
+          <div class="stat-row">
+            <span>High Score:</span>
+            <span id="finalHighScore">0</span>
+          </div>
+        </div>
+
+        <button id="restartBtn" class="arcade-btn">RIDE AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio and Game Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/vendors.js"></script>
+  <script src="js/traffic.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
