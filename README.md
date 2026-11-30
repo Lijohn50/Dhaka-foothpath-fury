@@ -1,4 +1,4 @@
-# Dhaka Footpath Fury (`ফুটপাত সাফাই অভিযান`)
+# Dhaka Footpath Fury
 
 A satirical, retro-styled 2D top-down arcade web game set on the bustling streets of Dhaka, Bangladesh. Take control of a street motorbike, weave between three lanes of Dhaka traffic, ride up onto the sidewalks, and smash through encroaching roadside stalls to reclaim the footpaths.
 
